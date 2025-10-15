@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Développeur Full Stack</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/4727/4727424.png">
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --card: rgba(255, 255, 255, 0.05);
+        --accent: #00e0ff;
+        --accent2: #8b5cf6;
+      }
+
+      body {
+        background: radial-gradient(circle at top, #11111a 0%, var(--bg) 60%);
+        color: #e5e7eb;
+        overflow-x: hidden;
+      }
+
+      .futuristic-card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1rem;
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .futuristic-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 20px rgba(0, 224, 255, 0.15);
+      }
+
+      .neon-text {
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Parallax layers */
+      #parallax-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 50%, #14141f 0%, #0a0a0f 80%);
+      }
+
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(0, 224, 255, 0.1);
+        animation: float 12s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-30px); }
+      }
+
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .fade-in-up { animation: fadeInUp 1s ease forwards; opacity: 0; }
+    </style>
+  </head>
+
+  <body class="font-sans antialiased">
+    <!-- Parallax Background -->
+    <div id="parallax-bg"></div>
+
+    <!-- Header -->
+    <header class="h-screen flex flex-col justify-center items-center text-center">
+      <h1 class="text-6xl md:text-7xl font-extrabold neon-text mb-4 fade-in-up">Théo Real</h1>
+      <h2 class="text-xl text-slate-400 mb-6 fade-in-up">Développeur Full Stack</h2>
+      <p class="max-w-2xl text-slate-400 fade-in-up">
+        J’imagine et construis des expériences web performantes, modernes et élégantes.
+      </p>
+      <div class="flex gap-4 mt-8 fade-in-up">
+        <a href="#projects" class="px-6 py-3 futuristic-card hover:text-cyan-300">Voir mes projets</a>
+        <a href="mailto:theoreal66200@gmail.com" class="px-6 py-3 futuristic-card hover:text-purple-400">Me contacter</a>
+      </div>
+    </header>
+
+    <!-- Section Compétences -->
+    <section id="skills" class="max-w-5xl mx-auto px-6 mt-20">
+      <h2 class="text-3xl font-bold mb-6 neon-text">Compétences</h2>
+      <div class="flex flex-wrap gap-3 fade-in-up">
+        <span class="px-4 py-2 futuristic-card text-sm">Java</span>
+        <span class="px-4 py-2 futuristic-card text-sm">React</span>
+        <span class="px-4 py-2 futuristic-card text-sm">Node.js</span>
+        <span class="px-4 py-2 futuristic-card text-sm">TailwindCSS</span>
+        <span class="px-4 py-2 futuristic-card text-sm">PostgreSQL</span>
+        <span class="px-4 py-2 futuristic-card text-sm">Python</span>
+		<span class="px-4 py-2 futuristic-card text-sm">Qgis</span>
+		<span class="px-4 py-2 futuristic-card text-sm">Web</span>		
+      </div>
+    </section>
+
+    <!-- Section Projets -->
+    <section id="projects" class="max-w-6xl mx-auto px-6 mt-28">
+      <h2 class="text-3xl font-bold mb-6 neon-text">Projets récents</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 fade-in-up">
+        <div class="futuristic-card p-6">
+          <h3 class="font-bold text-lg mb-2 text-white">Alveole Plugin</h3>
+          <p class="text-slate-400 text-sm mb-3">Plugin QGIS optimisée pour le temps réel.</p>
+          <div class="flex gap-2 text-xs text-slate-500 mb-3"><span>#Qgis</span><span>#Python</span></div>
+          <a href="#" class="text-cyan-400 text-sm hover:underline">Voir →</a>
+        </div>
+        <div class="futuristic-card p-6">
+          <h3 class="font-bold text-lg mb-2 text-white">Luna Dashboard</h3>
+          <p class="text-slate-400 text-sm mb-3">Interface admin moderne et responsive.</p>
+          <div class="flex gap-2 text-xs text-slate-500 mb-3"><span>#React</span><span>#Tailwind</span></div>
+          <a href="#" class="text-cyan-400 text-sm hover:underline">Voir →</a>
+        </div>
+        <div class="futuristic-card p-6">
+          <h3 class="font-bold text-lg mb-2 text-white">Stellar UI Kit</h3>
+          <p class="text-slate-400 text-sm mb-3">Librairie d’interfaces réutilisables.</p>
+          <div class="flex gap-2 text-xs text-slate-500 mb-3"><span>#UI</span><span>#TypeScript</span></div>
+          <a href="#" class="text-cyan-400 text-sm hover:underline">Voir →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-3xl mx-auto px-6 mt-28 mb-24 text-center fade-in-up">
+      <h2 class="text-3xl font-bold mb-4 neon-text">Contact</h2>
+      <p class="text-slate-400 mb-6">Discutons d’un projet ou d’une opportunité :</p>
+      <a href="mailto:theoreal66200@gmail.com" class="inline-block px-6 py-3 futuristic-card text-lg">theoreal66200@gmail.com</a>
+      <div class="flex justify-center gap-6 mt-8 text-slate-500">
+        <a href="https://github.com/lvnah" target="_blank" class="hover:text-cyan-300 transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/th%C3%A9o-real-a39bb1364/" target="_blank" class="hover:text-cyan-300 transition">LinkedIn</a>
+      </div>
+    </section>
+
+    <footer class="text-center text-slate-600 text-sm py-10 border-t border-slate-800">
+      © 2025 — Conçu avec passion par <span class="neon-text">Théo Real</span>
+    </footer>
+
+    <script>
+      // Parallax effect
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+        document.getElementById('parallax-bg').style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      // Génération de particules
+      const bg = document.getElementById('parallax-bg');
+      for (let i = 0; i < 25; i++) {
+        const particle = document.createElement('div');
+        const size = Math.random() * 6 + 2;
+        particle.classList.add('particle');
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        bg.appendChild(particle);
+      }
+
+      // Fade-in animation on scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      });
+      document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    </script>
+  </body>
+</html>
